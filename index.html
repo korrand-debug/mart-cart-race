@@ -961,7 +961,7 @@ function host(){
  H.order=H.order.filter(id=>H.members[id]);
  SND.on=ls.get('music',true);
  const save=()=>ls.set('host',{code:H.code,bi:H.bi,laps:H.laps,ob:H.ob,limit:H.limit,members:Object.fromEntries(Object.entries(H.members).map(([k,m])=>[k,{n:m.n,g:m.g,c:m.c,bot:m.bot||0}])),order:H.order});
- H.save=save;
+ H.save=save;save();
  const hT=()=>NS+H.code+'/h',sT=()=>NS+H.code+'/s';
  const pub=(o)=>{if(H.cli&&H.cli.connected){try{H.cli.publish(hT(),JSON.stringify(o),{qos:0})}catch(e){}}};
  H.pub=pub;
